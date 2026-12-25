@@ -1,0 +1,19 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: hello-job
+  namespace: ckad-learning
+spec:
+  template:
+    metadata:
+      labels:
+        app: hello-job
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: hello
+          image: busybox:1.36
+          command:
+            - sh
+            - -c
+            - "echo Hello from Kubernetes Job; sleep 5; echo Job completed"

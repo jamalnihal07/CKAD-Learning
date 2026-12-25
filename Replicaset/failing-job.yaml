@@ -1,0 +1,17 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: failing-job
+  namespace: ckad-learning
+spec:
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: failing-container
+          image: busybox:1.36
+          command:
+            - sh
+            - -c
+            - "echo Task failed; exit 1"
