@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: sa-demo
+  namespace: ckad-learning
+
+spec:
+  serviceAccountName: app-sa
+
+  containers:
+    - name: app
+      image: busybox:1.36
+      command:
+        - sh
+        - -c
+        - "sleep 3600"
