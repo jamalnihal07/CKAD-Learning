@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: lifecycle-demo
+  namespace: ckad-learning
+spec:
+  containers:
+    - name: app
+      image: nginx:1.27
+
+      lifecycle:
+        postStart:
+          exec:
+            command:
+              - sh
+              - -c
+              - "echo Container started > /tmp/lifecycle.txt"
+
+        preStop:
+          exec:
+            command:
+              - sh
+              - -c
+              - "echo Preparing for shutdown >> /tmp/lifecycle.txt; sleep 5"
+
+      ports:
+        - containerPort: 80
