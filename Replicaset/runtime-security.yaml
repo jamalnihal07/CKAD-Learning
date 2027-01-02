@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: runtime-secret
+  namespace: ckad-learning
+
+type: Opaque
+
+stringData:
+  DB_USERNAME: admin
+  DB_PASSWORD: secret123
