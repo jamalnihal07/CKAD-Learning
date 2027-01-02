@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: env-demo
+  namespace: ckad-learning
+spec:
+  containers:
+    - name: app
+      image: busybox:1.36
+      command:
+        - sh
+        - -c
+        - "echo APP_NAME=$APP_NAME; sleep 3600"
+      env:
+        - name: APP_NAME
+          value: order-service
